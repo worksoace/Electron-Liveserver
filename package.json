@@ -1,0 +1,199 @@
+{
+  "name": "electron-live-server",
+  "displayName": "Electron Live Server",
+  "description": "Instantly run and live-reload Electron apps inside VS Code during development.",
+  "version": "0.1.6",
+  "publisher": "electron-live-server",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Debuggers"
+  ],
+  "keywords": [
+    "electron",
+    "live reload",
+    "live server",
+    "hot reload",
+    "development"
+  ],
+  "icon": "resources/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/electron-live-server/electron-live-server"
+  },
+  "bugs": {
+    "url": "https://github.com/electron-live-server/electron-live-server/issues"
+  },
+  "homepage": "https://github.com/electron-live-server/electron-live-server#readme",
+  "activationEvents": [
+    "onCommand:electronLiveServer.start",
+    "onCommand:electronLiveServer.stop",
+    "onCommand:electronLiveServer.restart",
+    "onCommand:electronLiveServer.openLogs",
+    "workspaceContains:**/package.json"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "electronLiveServer.start",
+        "title": "Start",
+        "category": "Electron Live Server",
+        "icon": "$(play)"
+      },
+      {
+        "command": "electronLiveServer.stop",
+        "title": "Stop",
+        "category": "Electron Live Server",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "electronLiveServer.restart",
+        "title": "Restart",
+        "category": "Electron Live Server",
+        "icon": "$(debug-restart)"
+      },
+      {
+        "command": "electronLiveServer.openLogs",
+        "title": "Open Logs",
+        "category": "Electron Live Server",
+        "icon": "$(output)"
+      },
+      {
+        "command": "electronLiveServer.showQuickPick",
+        "title": "Show Quick Actions",
+        "category": "Electron Live Server"
+      }
+    ],
+    "configuration": {
+      "title": "Electron Live Server",
+      "properties": {
+        "electronLiveServer.autoStart": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically start Electron when an Electron project workspace is opened."
+        },
+        "electronLiveServer.reloadStrategy": {
+          "type": "string",
+          "enum": [
+            "restart",
+            "reload"
+          ],
+          "enumDescriptions": [
+            "Fully restart the Electron process when files change.",
+            "Reload BrowserWindow contents via an injected reload bridge (falls back to restart for main-process files)."
+          ],
+          "default": "reload",
+          "description": "Strategy used when watched files change. Use \"reload\" for instant UI updates on save."
+        },
+        "electronLiveServer.useNpmScript": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run the project's npm script (e.g. npm start) instead of launching Electron directly."
+        },
+        "electronLiveServer.startScript": {
+          "type": "string",
+          "default": "start",
+          "description": "npm script name to run when useNpmScript is enabled."
+        },
+        "electronLiveServer.showNotifications": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show VS Code notifications for important events and errors."
+        },
+        "electronLiveServer.electronPath": {
+          "type": "string",
+          "default": "",
+          "description": "Custom path to the Electron executable. Leave empty to use npx electron."
+        },
+        "electronLiveServer.ignorePatterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "**/node_modules/**",
+            "**/dist/**",
+            "**/build/**",
+            "**/.git/**"
+          ],
+          "description": "Glob patterns to ignore when watching files."
+        },
+        "electronLiveServer.debounceMs": {
+          "type": "number",
+          "default": 150,
+          "minimum": 100,
+          "maximum": 5000,
+          "description": "Debounce delay in milliseconds before reacting to file changes."
+        },
+        "electronLiveServer.startupArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Additional command-line arguments passed to Electron."
+        },
+        "electronLiveServer.env": {
+          "type": "object",
+          "default": {},
+          "description": "Additional environment variables passed to the Electron process."
+        },
+        "electronLiveServer.autoOpenDevTools": {
+          "type": "boolean",
+          "default": false,
+          "description": "Placeholder: automatically open DevTools when Electron starts."
+        },
+        "electronLiveServer.autoInstallElectron": {
+          "type": "boolean",
+          "default": false,
+          "description": "Placeholder: automatically install Electron if missing."
+        }
+      }
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "electronLiveServer.start"
+        },
+        {
+          "command": "electronLiveServer.stop"
+        },
+        {
+          "command": "electronLiveServer.restart"
+        },
+        {
+          "command": "electronLiveServer.openLogs"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "node esbuild.config.mjs",
+    "watch": "node esbuild.config.mjs --watch",
+    "package": "vsce package --no-dependencies",
+    "publish": "vsce publish --no-dependencies",
+    "lint": "eslint src --ext .ts",
+    "test": "vitest run",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.12",
+    "@types/ws": "^8.5.12",
+    "@typescript-eslint/eslint-plugin": "^7.11.0",
+    "@typescript-eslint/parser": "^7.11.0",
+    "@vscode/test-electron": "^2.4.0",
+    "@vscode/vsce": "^2.26.0",
+    "esbuild": "^0.21.4",
+    "eslint": "^8.57.0",
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.0"
+  },
+  "dependencies": {
+    "chokidar": "^3.6.0",
+    "ws": "^8.18.0"
+  }
+}

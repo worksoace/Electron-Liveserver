@@ -1,0 +1,7 @@
+{
+  "electronLiveServer.reloadStrategy": "reload",
+  "electronLiveServer.useNpmScript": true,
+  "electronLiveServer.startScript": "start",
+  "electronLiveServer.showNotifications": true,
+  "electronLiveServer.debounceMs": 150
+}
